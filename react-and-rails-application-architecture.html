@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React & Rails Architecture</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.3.0/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            color: #2c5364;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #5a7d9a;
+            font-size: 1.2rem;
+        }
+        
+        .content {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .diagram-container {
+            flex: 2;
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .explanation {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .diagram {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            min-height: 400px;
+            overflow: auto;
+        }
+        
+        h2 {
+            color: #2c5364;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #5a7d9a;
+        }
+        
+        h3 {
+            color: #203a43;
+            margin: 15px 0 10px;
+        }
+        
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .step {
+            background: #e8f4fc;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .step h4 {
+            display: flex;
+            align-items: center;
+            color: #2c5364;
+            margin-bottom: 8px;
+        }
+        
+        .step-number {
+            background: #3498db;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+            font-size: 14px;
+        }
+        
+        .key-component {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        
+        .key-component i {
+            font-size: 20px;
+            margin-right: 10px;
+            color: #5a7d9a;
+        }
+        
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            background: #e8f4fc;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            margin-right: 8px;
+        }
+        
+        .react-color {
+            background-color: #61dafb;
+        }
+        
+        .rails-color {
+            background-color: #cc0000;
+        }
+        
+        .serializer-color {
+            background-color: #8e44ad;
+        }
+        
+        .database-color {
+            background-color: #f39c12;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>React & Rails Application Architecture</h1>
+            <p class="subtitle">How React frontend and Rails backend work together with serializers</p>
+        </header>
+        
+        <div class="content">
+            <div class="diagram-container">
+                <h2>Architecture Diagram</h2>
+                <div class="diagram">
+                    <div class="mermaid">
+                        flowchart TD
+                            subgraph Frontend [React Frontend]
+                                UI[UI Components]
+                                State(State Management)
+                                HTTP[HTTP Client]
+                            end
+
+                            subgraph Backend [Rails Backend]
+                                subgraph API[Rails API Layer]
+                                    Routes[Routing<br/>config/routes.rb]
+                                    Controllers[Controllers]
+                                    Serializers[Serializers]
+                                end
+                                
+                                Models[Models & ActiveRecord]
+                                Database[(Database)]
+                            end
+
+                            Browser[User Browser] --> UI
+                            
+                            UI -- User Interaction --> HTTP
+                            HTTP -- HTTP Request --> Routes
+                            Routes --> Controllers
+                            Controllers --> Models
+                            Models --> Database
+                            Models -- Data --> Serializers
+                            Serializers -- Formatted JSON --> Controllers
+                            Controllers -- JSON Response --> HTTP
+                            HTTP -- Data --> State
+                            State -- Updates --> UI
+                            UI -- Re-renders --> Browser
+                            
+                            style Frontend fill:#61dafb,color:black,stroke:#333,stroke-width:2px
+                            style Backend fill:#cc0000,color:white,stroke:#333,stroke-width:2px
+                            style Serializers fill:#8e44ad,color:white
+                            style Database fill:#f39c12,color:black
+                    </div>
+                </div>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color react-color"></div>
+                        <span>React Frontend</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color rails-color"></div>
+                        <span>Rails Backend</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color serializer-color"></div>
+                        <span>Serializers</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color database-color"></div>
+                        <span>Database</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="explanation">
+                <h2>How It Works</h2>
+                
+                <div class="step">
+                    <h4><span class="step-number">1</span>User Interaction</h4>
+                    <p>The user interacts with the React UI, triggering an event (like clicking a button or submitting a form).</p>
+                </div>
+                
+                <div class="step">
+                    <h4><span class="step-number">2</span>API Request</h4>
+                    <p>React's HTTP client (axios/fetch) sends a request to the Rails backend API endpoint.</p>
+                </div>
+                
+                <div class="step">
+                    <h4><span class="step-number">3</span>Rails Processing</h4>
+                    <p>Rails routes the request to the appropriate controller, which interacts with the model to fetch/update data.</p>
+                </div>
+                
+                <div class="step">
+                    <h4><span class="step-number">4</span>Serialization</h4>
+                    <p>Before sending the response, Rails uses serializers to format the data into JSON API specification, including relationships and metadata.</p>
+                </div>
+                
+                <div class="step">
+                    <h4><span class="step-number">5</span>Response</h4>
+                    <p>The formatted JSON response is sent back to the React frontend.</p>
+                </div>
+                
+                <div class="step">
+                    <h4><span class="step-number">6</span>State Update</h4>
+                    <p>React processes the response, updates its state management store (Redux/Zustand/Context), and re-renders the UI components.</p>
+                </div>
+                
+                <h3>Key Components</h3>
+                
+                <div class="key-component">
+                    <i class="fab fa-react"></i>
+                    <div>
+                        <strong>React Frontend</strong>
+                        <p>Responsible for UI rendering and user interactions</p>
+                    </div>
+                </div>
+                
+                <div class="key-component">
+                    <i class="fas fa-server"></i>
+                    <div>
+                        <strong>Rails API</strong>
+                        <p>Handles business logic, data processing, and authentication</p>
+                    </div>
+                </div>
+                
+                <div class="key-component">
+                    <i class="fas fa-code"></i>
+                    <div>
+                        <strong>Serializers</strong>
+                        <p>Format database records into JSON API responses</p>
+                    </div>
+                </div>
+                
+                <div class="key-component">
+                    <i class="fas fa-database"></i>
+                    <div>
+                        <strong>Database</strong>
+                        <p>Stores application data persistently</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose',
+            fontFamily: 'Segoe UI'
+        });
+    </script>
+</body>
+</html>
